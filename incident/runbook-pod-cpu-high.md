@@ -46,5 +46,5 @@
   - Nếu là tải người dùng thực tế, thực hiện scale-out replica hoặc tinh chỉnh `resources` thông qua commit trên repo GitOps (`hybrid-cloud-k8s-manifests`) để ArgoCD tự động đồng bộ (`Synced / Healthy`).
 - **Xác minh phục hồi (Recovery Verification):**
   1. Chạy lại `kubectl get pods -n jobportal` xác nhận Pod gây tải đã được xử lý và các dịch vụ nghiệp vụ đều `Running`.
-  2. Theo dõi biểu đồ CPU trên Grafana giảm về mức nền (`< 0.08 cores`).
+  2. Theo dõi biểu đồ CPU trên Grafana giảm về mức nền (`< 0.15 cores`).
   3. Xác nhận trạng thái Alert Rule `K8sPodCPUHighUsage` trên Grafana Alerting tự động chuyển từ `Firing` về `Normal`.
