@@ -4,7 +4,7 @@
 - **Alert Rule:** `K8sPodCPUHighUsage` (Folder: `K8S Alerts`, Group: `k8s-fast-eval`)
 - **Severity:** `warning`
 - **PromQL Query:** `sum by (pod, namespace) (rate(container_cpu_usage_seconds_total{namespace="jobportal", container!=""}[1m]))`
-- **Điều kiện kích hoạt:** Mức tiêu thụ CPU thực tế của Pod trong namespace `jobportal` vượt `0.08 cores` (80m) duy trì liên tục trên `1m` (`Pending period: 1m`).
+- **Điều kiện kích hoạt:** Mức tiêu thụ CPU thực tế của Pod trong namespace `jobportal` vượt `0.15 cores` (150m) duy trì liên tục trên `1m` (`Pending period: 1m`).
 - **Lưu ý ngưỡng:** Mức `0.08 cores` là ngưỡng hạ thấp phục vụ diễn tập Fault Injection trong môi trường Lab, không phải ngưỡng Production.
 
 ## 2. Phạm vi ảnh hưởng (Blast Radius)
