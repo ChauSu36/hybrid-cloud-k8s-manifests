@@ -14,6 +14,7 @@ resources:
   - database/statefulset.yaml
   - storage/mysql-pv.yaml
   - telemetry-agents/metrics-server.yaml
+  - telemetry-agents/fluentbit-daemonset.yaml
   - rbac/jobportal-rbac.yaml
   - storage/backend-upload-pv.yaml
   - database/backend-upload-pvc.yaml
