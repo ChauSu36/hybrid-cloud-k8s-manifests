@@ -34,7 +34,7 @@ metadata:
 data:
   fluent-bit.conf: |
     [SERVICE]
-        Flush         1
+        Flush         5
         Log_Level     info
         Parsers_File  parsers.conf
 
@@ -59,6 +59,11 @@ data:
         K8S-Logging.Parser  On
         K8S-Logging.Exclude Off
 
+    [FILTER]
+        Name                grep
+        Match               kube.*
+        Exclude             log /api/v1/applications|resource-tree
+
     [OUTPUT]
         Name               es
         Match              kube.*
@@ -70,7 +75,9 @@ data:
         Logstash_Format    On
         Logstash_Prefix    k8s-logs
         Suppress_Type_Name On
-        Retry_Limit        5
+        Retry_Limit        10
+        net.connect_timeout 30
+        net.keepalive       Off
 
   parsers.conf: |
     [PARSER]
