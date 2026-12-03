@@ -74,7 +74,9 @@ data:
         HTTP_Passwd        sukhung12a9
         Logstash_Format    On
         Logstash_Prefix    k8s-logs
+        Replace_Dots       On
         Suppress_Type_Name On
+        Trace_Error        On
         Retry_Limit        10
         net.connect_timeout 30
         net.keepalive       Off
