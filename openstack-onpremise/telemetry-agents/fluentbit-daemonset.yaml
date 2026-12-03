@@ -102,6 +102,8 @@ spec:
         app: fluent-bit
     spec:
       serviceAccountName: fluent-bit-sa
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: fluent-bit
           image: fluent/fluent-bit:2.1.8
