@@ -23,3 +23,5 @@ resources:
   - ai-sre-agent/configmap.yaml
   - ai-sre-agent/service.yaml
   - ai-sre-agent/deployment.yaml
+  - telemetry-agents/prometheus-agent-wal-pv.yaml
+  - telemetry-agents/prometheus-agent-wal-pvc.yaml
