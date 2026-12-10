@@ -13,3 +13,5 @@ data:
   # Bật Actuator Prometheus để đẩy metrics lên Google Cloud
   MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,prometheus"
   MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+  # Enable HTTP request latency histogram for p50/p95/p99
+  MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILES_HISTOGRAM_HTTP_SERVER_REQUESTS: "true"
