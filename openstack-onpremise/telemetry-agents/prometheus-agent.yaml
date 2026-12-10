@@ -56,8 +56,38 @@ data:
       - job_name: 'jobportal-backend'
         metrics_path: '/actuator/prometheus'
         scrape_interval: 10s
-        static_configs:
-          - targets: ['jobportal-backend-service.jobportal.svc.cluster.local:8080']
+
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names:
+                - jobportal
+
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            action: keep
+            regex: jobportal-backend
+
+          - source_labels: [__meta_kubernetes_pod_phase]
+            action: keep
+            regex: Running
+
+          - source_labels: [__meta_kubernetes_pod_ready]
+            action: keep
+            regex: "true"
+
+          - source_labels: [__meta_kubernetes_pod_container_port_number]
+            action: keep
+            regex: "8080"
+
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            target_label: node
+
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
       - job_name: 'openstack-prometheus-agent'
         static_configs:
           - targets: ['localhost:9090']
