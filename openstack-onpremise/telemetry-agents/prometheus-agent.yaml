@@ -95,4 +95,5 @@ spec:
           configMap:
             name: prometheus-agent-conf
         - name: wal-storage
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: prometheus-agent-wal-pvc

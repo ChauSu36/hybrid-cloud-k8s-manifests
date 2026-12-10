@@ -25,3 +25,4 @@ resources:
   - ai-sre-agent/deployment.yaml
   - telemetry-agents/prometheus-agent-wal-pv.yaml
   - telemetry-agents/prometheus-agent-wal-pvc.yaml
+  - telemetry-agents/prometheus-agent.yaml
