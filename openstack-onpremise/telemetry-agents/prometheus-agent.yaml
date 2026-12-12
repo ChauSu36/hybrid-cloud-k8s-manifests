@@ -91,6 +91,17 @@ data:
       - job_name: 'openstack-prometheus-agent'
         static_configs:
           - targets: ['localhost:9090']
+      - job_name: 'openstack-longhorn'
+        kubernetes_sd_configs:
+          - role: endpoints
+            namespaces:
+              names: ['longhorn-system']
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_service_name]
+            action: keep
+            regex: longhorn-backend
+          - source_labels: [__meta_kubernetes_endpoint_node_name]
+            target_label: node
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -99,6 +110,8 @@ metadata:
   namespace: monitoring
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: prometheus-agent
@@ -108,6 +121,11 @@ spec:
         app: prometheus-agent
     spec:
       serviceAccountName: prometheus-agent
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
       containers:
         - name: prometheus
           image: prom/prometheus:v2.51.0
@@ -126,4 +144,4 @@ spec:
             name: prometheus-agent-conf
         - name: wal-storage
           persistentVolumeClaim:
-            claimName: prometheus-agent-wal-pvc
+            claimName: prometheus-agent-longhorn-pvc
