@@ -26,3 +26,5 @@ resources:
   - telemetry-agents/prometheus-agent-wal-pv.yaml
   - telemetry-agents/prometheus-agent-wal-pvc.yaml
   - telemetry-agents/prometheus-agent.yaml
+  - telemetry-agents/longhorn-wal-storageclass.yaml
+  - telemetry-agents/prometheus-agent-longhorn-pvc.yaml
