@@ -28,3 +28,5 @@ resources:
   - telemetry-agents/prometheus-agent.yaml
   - telemetry-agents/longhorn-wal-storageclass.yaml
   - telemetry-agents/prometheus-agent-longhorn-pvc.yaml
+  - telemetry-agents/longhorn-logging-storageclass.yaml
+  - telemetry-agents/fluentbit-aggregator-pvc.yaml
