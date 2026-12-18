@@ -3,9 +3,10 @@ ingress-nginx/
 **/secret.yaml
 **/grafana-smtp-secret.yaml
 **/*secret.yaml
+**/ai-sre-agent/secret.yaml
+**/efk-secret.yaml
 
 .venv/
 __pycache__/
 *.pyc
-**/ai-sre-agent/secret.yaml
-**/ai-sre-agent/secret.yaml
+*.swp
