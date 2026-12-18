@@ -70,8 +70,8 @@ data:
         Host               logs.chausu.name.vn
         Port               443
         TLS                On
-        HTTP_User          elastic
-        HTTP_Passwd        sukhung12a9
+        HTTP_User          ${ES_USER}
+        HTTP_Passwd        ${ES_PASSWORD}
         Logstash_Format    On
         Logstash_Prefix    k8s-logs
         Replace_Dots       On
@@ -109,6 +109,17 @@ spec:
       containers:
         - name: fluent-bit
           image: fluent/fluent-bit:2.1.8
+          env:
+            - name: ES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: fluentbit-es-secret
+                  key: username
+            - name: ES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: fluentbit-es-secret
+                  key: password
           volumeMounts:
             - name: config
               mountPath: /fluent-bit/etc/
