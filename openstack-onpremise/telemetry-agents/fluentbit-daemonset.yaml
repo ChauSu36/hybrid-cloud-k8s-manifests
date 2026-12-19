@@ -34,9 +34,14 @@ metadata:
 data:
   fluent-bit.conf: |
     [SERVICE]
-        Flush         5
-        Log_Level     info
-        Parsers_File  parsers.conf
+        Flush                     5
+        Log_Level                 info
+        Parsers_File              parsers.conf
+        storage.path              /fluent-bit/storage
+        storage.sync              full
+        storage.checksum          On
+        storage.max_chunks_up     32
+        storage.backlog.mem_limit 20M
 
     [INPUT]
         Name              tail
@@ -44,8 +49,10 @@ data:
         Path              /var/log/containers/*_jobportal_*.log,/var/log/containers/*_ingress-nginx_*.log
         Parser            docker
         Refresh_Interval  5
-        Mem_Buf_Limit     20MB
         Skip_Long_Lines   On
+        DB                /fluent-bit/storage/tail.db
+        DB.Sync           Full
+        storage.type      filesystem
 
     [FILTER]
         Name                kubernetes
@@ -71,6 +78,7 @@ data:
         Port               24224
         Require_ack_response  True
         Retry_Limit           False
+        storage.total_limit_size  512M
 
   parsers.conf: |
     [PARSER]
@@ -93,6 +101,8 @@ spec:
     metadata:
       labels:
         app: fluent-bit
+      annotations:
+        config-revision: "collector-fs-v1"
     spec:
       serviceAccountName: fluent-bit-sa
       hostNetwork: true
@@ -109,6 +119,8 @@ spec:
             - name: varlibdockercontainers
               mountPath: /var/lib/docker/containers
               readOnly: true
+            - name: collector-buffer
+              mountPath: /fluent-bit/storage
       volumes:
         - name: config
           configMap:
@@ -119,3 +131,7 @@ spec:
         - name: varlibdockercontainers
           hostPath:
             path: /var/lib/docker/containers
+        - name: collector-buffer
+          hostPath:
+            path: /var/lib/fluent-bit/collector
+            type: DirectoryOrCreate
