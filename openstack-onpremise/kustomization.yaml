@@ -16,6 +16,7 @@ resources:
   - telemetry-agents/metrics-server.yaml
   - telemetry-agents/fluentbit-daemonset.yaml
   - rbac/jobportal-rbac.yaml
+  - rbac/monitoring-viewer-rbac.yaml
   - storage/backend-upload-pv.yaml
   - database/backend-upload-pvc.yaml
   - networkpolicies/jobportal-networkpolicies.yaml

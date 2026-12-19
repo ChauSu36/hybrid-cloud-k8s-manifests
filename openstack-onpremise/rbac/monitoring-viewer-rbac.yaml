@@ -1,0 +1,36 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: monitoring-viewer-role
+  namespace: monitoring
+rules:
+  - apiGroups: [""]
+    resources:
+      - pods
+      - pods/log
+      - services
+      - endpoints
+      - configmaps
+      - events
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources:
+      - deployments
+      - replicasets
+      - daemonsets
+      - statefulsets
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: monitoring-viewer-binding
+  namespace: monitoring
+subjects:
+  - kind: User
+    name: dev-quoc
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: monitoring-viewer-role
+  apiGroup: rbac.authorization.k8s.io
