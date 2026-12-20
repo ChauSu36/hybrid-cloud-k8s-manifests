@@ -36,3 +36,4 @@ resources:
   - telemetry-agents/fluentbit-aggregator.yaml
   - telemetry-agents/longhorn-traces-storageclass.yaml
   - telemetry-agents/otel-collector-pvc.yaml
+  - telemetry-agents/otel-collector.yaml
