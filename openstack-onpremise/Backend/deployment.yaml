@@ -21,6 +21,39 @@ spec:
         app: jobportal-backend
     spec:
       automountServiceAccountToken: false
+
+      initContainers:
+      - name: download-otel-agent
+        image: curlimages/curl:8.17.0
+
+        command: ["curl"]
+
+        args:
+        - "-fSL"
+        - "--retry"
+        - "3"
+        - "--max-time"
+        - "180"
+        - "-o"
+        - "/otel/opentelemetry-javaagent.jar"
+        - "https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/download/v2.25.0/opentelemetry-javaagent.jar"
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]
+
+        resources:
+          requests:
+            cpu: "20m"
+            memory: "32Mi"
+          limits:
+            cpu: "100m"
+            memory: "64Mi"
+
+        volumeMounts:
+        - name: otel-agent
+          mountPath: /otel
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -44,6 +77,33 @@ spec:
           limits:
             cpu: "500m"
             memory: "768Mi"
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-javaagent:/otel/opentelemetry-javaagent.jar"
+
+        - name: OTEL_SERVICE_NAME
+          value: "jobportal-backend"
+
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: "http://otel-collector-svc.monitoring.svc.cluster.local:4318"
+
+        - name: OTEL_EXPORTER_OTLP_PROTOCOL
+          value: "http/protobuf"
+
+        - name: OTEL_TRACES_EXPORTER
+          value: "otlp"
+
+        - name: OTEL_METRICS_EXPORTER
+          value: "none"
+
+        - name: OTEL_LOGS_EXPORTER
+          value: "none"
+
+        - name: OTEL_TRACES_SAMPLER
+          value: "always_on"
+
+        - name: OTEL_RESOURCE_ATTRIBUTES
+          value: "deployment.environment=openstack-onpremise"
         envFrom:
         - configMapRef:
             name: jobportal-backend-config
@@ -54,9 +114,14 @@ spec:
           mountPath: /tmp
         - name: uploads-volume
           mountPath: /app/uploads
+        - name: otel-agent
+          mountPath: /otel
+          readOnly: true
       volumes:
       - name: tmp-volume
         emptyDir: {}
       - name: uploads-volume
         persistentVolumeClaim:
           claimName: backend-upload-pvc
+      - name: otel-agent
+        emptyDir: {}
